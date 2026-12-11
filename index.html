@@ -1,15 +1,80 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pool AI</title>
+<style>
+body {
+  background: #101820;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 15px;
+}
+h1 { color: #00e5a0; }
+button {
+  background: #00c98d;
+  color: black;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  margin: 8px;
+}
+canvas {
+  width: 100%;
+  background: #087447;
+  border: 3px solid white;
+  border-radius: 10px;
+}
+</style>
 </head>
 <body>
-<h1>🎱 Pool AI</h1>
-<p>Detector de trayectoria de bolas</p>
-<button onclick="alert('Pool AI está funcionando')">
-Iniciar Pool AI
-</button>
+
+<h1>🎱 POOL AI</h1>
+<p>Analizador de trayectorias</p>
+
+<input type="file" id="foto" accept="image/*">
+<br>
+<button onclick="analizar()">Analizar mesa</button>
+
+<canvas id="mesa" width="600" height="350"></canvas>
+
+<p id="resultado">Carga una captura de tu partida.</p>
+
+<script>
+const canvas = document.getElementById("mesa");
+const ctx = canvas.getContext("2d");
+
+function analizar() {
+  const archivo = document.getElementById("foto").files[0];
+
+  if (!archivo) {
+    alert("Primero selecciona una imagen.");
+    return;
+  }
+
+  const imagen = new Image();
+  imagen.onload = function() {
+    ctx.clearRect(0,0,600,350);
+    ctx.drawImage(imagen,0,0,600,350);
+
+    ctx.strokeStyle = "#00ffff";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(100,280);
+    ctx.lineTo(450,100);
+    ctx.stroke();
+
+    document.getElementById("resultado").innerText =
+      "Imagen cargada. Trayectoria de ejemplo mostrada.";
+  };
+
+  imagen.src = URL.createObjectURL(archivo);
+}
+</script>
+
 </body>
 </html>
